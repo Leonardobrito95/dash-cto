@@ -1,53 +1,82 @@
-# Dashboard Call Center - Sistema Otimizado
+# Dash CTO
 
-Este projeto é um dashboard de performance para Call Center, integrando dados de telefonia (VoIP) e atendimento via WhatsApp.
+Dashboard executivo de performance para Call Center, integrando dados de telefonia VoIP e atendimento via WhatsApp em uma única visão.
 
-## 🚀 Melhorias da Versão 2.0 (Jan 2026)
-- **Performance:** Cálculos de TMA e TME migrados do Python para o MongoDB (Aggregation Pipeline), eliminando gargalos de memória.
-- **Limpeza:** Remoção de scripts obsoletos e arquivos temporários.
-- **Estrutura:** Logs e Scripts movidos para diretórios dedicados.
-- **Código:** `server.py` refatorado para ser limpo, modular e de fácil manutenção.
+## O problema que isso resolve
 
-## 📂 Estrutura de Diretórios
-- `backend/`: Código fonte do frontend (HTML/JS/CSS) servido estaticamente.
-- `logs/`: Logs de execução (`dashboard.log`) e PIDs.
-- `scripts/`: Scripts utilitários e relatórios legados (`Relatorio-4meses.py`).
-- `server.py`: Servidor principal FastAPI (Backend).
-- `database.py`: Conexão com MongoDB.
+Os dados de atendimento ficavam espalhados: ligações no sistema VoIP, WhatsApp em outra ferramenta, análise de TMA e TME sendo feita manualmente em planilha. A gestão não tinha como acompanhar a performance da equipe em tempo real — só depois que alguém consolidava tudo.
 
-## 🛠️ Como Rodar
+## O que o sistema entrega
 
-### Pré-requisitos
-- Python 3.11+
-- MongoDB rodando localmente ou remotamente (configurado em `database.py`)
+Um dashboard que conecta direto ao MongoDB, agrega os dados de telefonia e WhatsApp e calcula os KPIs de atendimento automaticamente. A gestão vê taxa de atendimento, TMA, TME, distribuição por setor, comparativo ativo vs. receptivo e a performance individual de cada agente — sem exportar nada manualmente.
 
-### Execução via Script (Windows)
-Basta clicar duas vezes em `start_dashboard.bat` (se disponível) ou rodar:
+Tem também exportação em Excel para relatórios consolidados.
 
-```powershell
-python server.py
+## Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Backend | Python + FastAPI |
+| Banco de dados | MongoDB |
+| Frontend | HTML + JS + CSS (servido estaticamente pelo FastAPI) |
+| Cálculos de KPI | MongoDB Aggregation Pipeline |
+
+## Endpoints da API
+
+**Ligações**
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | /api/ligacoes/kpis | Total, atendidas e taxa de atendimento |
+| GET | /api/ligacoes/por-setor | Distribuição por departamento |
+| GET | /api/ligacoes/ativo-receptivo | Comparativo ativo vs. receptivo |
+| GET | /api/ligacoes/nao-atendidas-recuperadas | Chamadas perdidas e recuperação |
+
+**Performance**
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | /api/tma/kpis | Médias globais de TMA, TME e TMR |
+| GET | /api/tma/evolucao | Evolução temporal por dia |
+| GET | /api/equipe/performance | Performance individual por agente |
+
+**Exportação**
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | /api/exportar/excel | Relatório consolidado em .xlsx |
+
+## Estrutura de diretórios
+
+```
+dash-cto/
+├── app/
+├── backend/           # Frontend estático (HTML/JS/CSS)
+├── reports/
+├── scripts/           # Scripts utilitários e relatórios legados
+├── server.py          # Servidor FastAPI principal
+├── database.py        # Conexão com MongoDB
+├── requirements.txt
+└── .env.example
 ```
 
-O servidor iniciará em `http://localhost:8005`.
+## Configuração
 
-## 📊 Endpoints da API
+```bash
+cp .env.example .env
+# Preencha com a string de conexão do MongoDB e demais variáveis
+```
 
-### Ligações
-- `GET /api/ligacoes/kpis`: Total, Atendidas, Taxa de Atendimento.
-- `GET /api/ligacoes/por-setor`: Distribuição de chamadas por departamento.
-- `GET /api/ligacoes/ativo-receptivo`: Comparativo de chamadas ativas vs receptivas.
-- `GET /api/ligacoes/nao-atendidas-recuperadas`: Lista de chamadas perdidas e se foram recuperadas.
+## Rodando localmente
 
-### Performance (TMA/TME)
-- `GET /api/tma/kpis`: Médias globais de TMA, TME e TMR.
-- `GET /api/tma/evolucao`: Gráfico temporal de performance por dia.
+```bash
+pip install -r requirements.txt
+python server.py
+# http://localhost:8005
+```
 
-### Equipe
-- `GET /api/equipe/performance`: Tabela detalhada de performance por agente.
+## Notas técnicas
 
-### Exportação
-- `GET /api/exportar/excel`: Download do relatório consolidado (.xlsx).
+Os cálculos de TMA e TME rodam via MongoDB Aggregation Pipeline, não no Python. Isso eliminou os gargalos de memória que existiam quando o volume de registros cresceu.
 
-## ⚠️ Notas Técnicas
-- **Migração de Dados:** O sistema usa uma estratégia híbrida (`query_calls_hybrid`) para buscar dados de ligações antigas (`voip_ligacoes`) e novas (`call_records`) com base na `MIGRATION_DATE` (07/01/2026).
-- **Logs:** O nível de log padrão é `WARNING`. Para debug, altere `logging.basicConfig` em `server.py`.
+O sistema usa uma estratégia híbrida de query (`query_calls_hybrid`) para buscar registros de duas coleções: `voip_ligacoes` (dados anteriores a janeiro/2026) e `call_records` (dados após a migração). A data de corte é configurável via `MIGRATION_DATE` no `.env`.
