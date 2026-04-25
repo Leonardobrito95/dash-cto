@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Dashboard Call Center</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+    <!--
+        BASE_URL auto-detection:
+        Detecta automaticamente se o app está rodando sob um subpath (ex: /callcenter/)
+        ou diretamente na raiz (localhost:8005). Permite reutilizar o mesmo build
+        tanto standalone quanto embutido no Hub sem nenhuma configuração extra.
+        Segmentos conhecidos do SPA são excluídos do prefixo.
+    -->
+    <script>
+        window.BASE_URL = (function () {
+            var knownPages = ['ligacoes', 'equipe', 'tma-tme', 'atendimentos'];
+            var parts = location.pathname.replace(/^\//, '').split('/').filter(Boolean);
+            return (parts.length > 0 && !knownPages.includes(parts[0])) ? '/' + parts[0] : '';
+        }());
+    </script>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom Styles (paths relativos — funcionam em /  e em /callcenter/) -->
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/ultra-compact.css">
+
+    <!-- <script src="js/security.js"></script> -->
+</head>
+
+<body>
+    <!-- ═══════════════════════════════════════════
+         NAVBAR FIXA (sticky-top)
+    ═══════════════════════════════════════════ -->
+    <nav class="navbar navbar-expand-lg sticky-top cc-navbar">
+        <div class="container-fluid gap-2">
+
+            <!-- Brand (logo + texto) -->
+            <a class="navbar-brand" href="#">
+                <img src="logo.png" alt="Canaã Telecom" class="brand-logo" id="headerLogo"
+                    onerror="this.style.display='none'">
+                <span class="brand-text">
+                    Dashboard
+                    <small>Call Center</small>
+                </span>
+            </a>
+
+            <!-- Toggler (mobile) -->
+            <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false"
+                aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Conteúdo colapsável -->
+            <div class="collapse navbar-collapse" id="navbarContent">
+
+                <!-- Abas centralizadas -->
+                <ul class="navbar-nav mx-auto gap-1">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-page="ligacoes" id="tab-ligacoes">
+                            <i class="fas fa-headset"></i> Atendimentos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-page="equipe" id="tab-equipe">
+                            <i class="fas fa-users"></i> Equipe
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Filtros à direita -->
+                <div class="d-flex flex-wrap align-items-end gap-2">
+
+                    <!-- Período -->
+                    <div class="cc-filter-group">
+                        <span class="cc-filter-label">Período</span>
+                        <div class="d-flex gap-1">
+                            <input type="date" id="startDate" class="form-control" style="width: 135px;"
+                                title="Data inicial">
+                            <input type="date" id="endDate" class="form-control" style="width: 135px;"
+                                title="Data final">
+                        </div>
+                    </div>
+
+                    <!-- Setor -->
+                    <div class="cc-filter-group">
+                        <span class="cc-filter-label">Setor</span>
+                        <select id="setorFilter" class="form-select" style="width: 160px;">
+                            <option value="todos">Todos os setores</option>
+                            <option value="centro_solucao">Centro de Solução</option>
+                            <option value="comercial">Comercial</option>
+                        </select>
+                    </div>
+
+                    <!-- Exportar -->
+                    <button id="btnExportar" class="btn btn-export">
+                        <i class="fas fa-file-excel"></i>
+                        <span>Exportar</span>
+                    </button>
+
+                </div>
+            </div><!-- /collapse -->
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN CONTENT
+    ═══════════════════════════════════════════ -->
+    <main class="cc-main">
+        <div class="container-fluid px-3">
+
+            <!-- Loading -->
+            <div id="loading" class="cc-loading hidden">
+                <div class="cc-spinner"></div>
+                <p class="mb-0" style="font-size:0.85rem; color:#64748b;">Carregando dados...</p>
+            </div>
+
+            <!-- Content Container -->
+            <div id="content" class="content"></div>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 JS Bundle (inclui Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+
+    <!-- App Scripts (paths relativos — funcionam em / e em /callcenter/) -->
+    <script src="js/api.js"></script>
+    <script src="js/components/kpi-card.js"></script>
+    <script src="js/components/modal.js"></script>
+    <script src="js/utils/export.js"></script>
+    <script src="js/pages/ligacoes.js"></script>
+    <script src="js/pages/equipe.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+# Credenciais e configurações sensíveis
+.env
+
+# Ambiente virtual Python
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+logs/
+output.log
+saida.log
+dashboard.log
+
+# Relatórios gerados com dados reais
+reports/relatorios_gerados/
+
+# Configurações locais
+.claude/
+
+# Scripts de debug (não fazem parte do sistema principal)
+debug_na.py
+dump_calls.py
+check_cliente.py
+check_status.py
+check_syntax.py
+test_endpoint.py
+test_opa.py
+patch_monitoria.py

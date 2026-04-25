@@ -1,0 +1,271 @@
+/* ============================================
+   ULTRA-COMPACT LAYOUT - Maximum Density
+   ============================================ */
+
+/* Ultra-Compact KPIs - Minimal Size */
+.kpis-ultra-compact {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 5px !important;
+    margin-bottom: 10px;
+}
+
+.kpi-ultra-compact {
+    background: var(--color-card);
+    border-radius: 6px;
+    padding: 5px 6px !important;
+    border-left: 2px solid var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 45px !important;
+    max-width: 100%;
+}
+
+.kpi-ultra-compact.primary {
+    border-left-color: var(--color-primary);
+}
+
+.kpi-ultra-compact.success {
+    border-left-color: var(--color-success);
+}
+
+.kpi-ultra-compact.danger {
+    border-left-color: var(--color-danger);
+}
+
+.kpi-ultra-compact.warning {
+    border-left-color: var(--color-warning);
+}
+
+.kpi-ultra-compact.info {
+    border-left-color: #06b6d4;
+}
+
+.kpi-icon-ultra {
+    font-size: 14px;
+    width: 18px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.kpi-icon-ultra.primary {
+    color: var(--color-primary);
+}
+
+.kpi-icon-ultra.success {
+    color: var(--color-success);
+}
+
+.kpi-icon-ultra.danger {
+    color: var(--color-danger);
+}
+
+.kpi-icon-ultra.warning {
+    color: var(--color-warning);
+}
+
+.kpi-icon-ultra.info {
+    color: #06b6d4;
+}
+
+.kpi-content-ultra {
+    flex: 1;
+    min-width: 0;
+}
+
+.kpi-label-ultra {
+    font-size: 7px !important;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+    margin-bottom: 1px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.kpi-value-ultra {
+    font-size: 15px !important;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+/* Ultra-Compact Charts Grid - 4 columns */
+.charts-ultra-compact {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.chart-card-ultra {
+    background: var(--color-card);
+    border-radius: 6px;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+}
+
+.chart-header-ultra {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 6px;
+}
+
+.chart-icon-ultra {
+    font-size: 12px;
+    color: var(--color-primary);
+}
+
+.chart-title-ultra {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 0;
+}
+
+.chart-container-ultra {
+    position: relative;
+    height: 160px;
+}
+
+/* Ultra-Compact Tables */
+.table-ultra-compact {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+}
+
+.table-ultra-compact thead th {
+    padding: 5px 6px;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+}
+
+.table-ultra-compact tbody td {
+    padding: 4px 6px;
+    color: var(--color-text-primary);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+.table-ultra-compact tbody tr:hover {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+/* Ultra-Compact Cards */
+.card-ultra {
+    background: var(--color-card);
+    border-radius: 6px;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+}
+
+.card-title-ultra {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin: 0 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Grid Layouts - Ultra Compact */
+.grid-2-ultra {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.grid-3-ultra {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+/* Scrollable containers - minimal height */
+.scroll-ultra {
+    max-height: 180px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.scroll-ultra::-webkit-scrollbar {
+    width: 4px;
+}
+
+.scroll-ultra::-webkit-scrollbar-track {
+    background: rgba(51, 65, 85, 0.3);
+    border-radius: 2px;
+}
+
+.scroll-ultra::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 2px;
+}
+
+/* Stat badges - tiny */
+.badge-ultra {
+    display: inline-block;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.badge-ultra.danger {
+    background: var(--color-danger);
+    color: white;
+}
+
+.badge-ultra.success {
+    background: var(--color-success);
+    color: white;
+}
+
+.badge-ultra.warning {
+    background: var(--color-warning);
+    color: white;
+}
+
+.badge-ultra.primary {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* Responsive - Ultra Compact */
+@media (max-width: 1600px) {
+    .charts-ultra-compact {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .kpis-ultra-compact {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-ultra-compact {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .kpis-ultra-compact,
+    .charts-ultra-compact {
+        grid-template-columns: 1fr;
+    }
+}
