@@ -4,11 +4,11 @@ Dashboard executivo de performance para Call Center, integrando dados de telefon
 
 ## O problema que isso resolve
 
-Os dados de atendimento ficavam espalhados: ligações no sistema VoIP, WhatsApp em outra ferramenta, análise de TMA e TME sendo feita manualmente em planilha. A gestão não tinha como acompanhar a performance da equipe em tempo real — só depois que alguém consolidava tudo.
+Os dados de atendimento ficavam espalhados: ligações no sistema VoIP, WhatsApp em outra ferramenta, análise de TMA e TME sendo feita manualmente em planilha. A gestão não tinha como acompanhar a performance da equipe em tempo real só depois que alguém consolidava tudo.
 
 ## O que o sistema entrega
 
-Um dashboard que conecta direto ao MongoDB, agrega os dados de telefonia e WhatsApp e calcula os KPIs de atendimento automaticamente. A gestão vê taxa de atendimento, TMA, TME, distribuição por setor, comparativo ativo vs. receptivo e a performance individual de cada agente — sem exportar nada manualmente.
+Um dashboard que conecta direto ao MongoDB, agrega os dados de telefonia e WhatsApp e calcula os KPIs de atendimento automaticamente. A gestão vê taxa de atendimento, TMA, TME, distribuição por setor, comparativo ativo vs. receptivo e a performance individual de cada agente sem exportar nada manualmente.
 
 Tem também exportação em Excel para relatórios consolidados.
 
