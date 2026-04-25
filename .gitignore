@@ -1,6 +1,12 @@
 # Credenciais e configurações sensíveis
 .env
 
+# Node modules (em qualquer nivel de pasta)
+node_modules/
+
+# Pasta de frontend nao utilizado
+scripts/unused_frontend/
+
 # Ambiente virtual Python
 venv/
 env/
